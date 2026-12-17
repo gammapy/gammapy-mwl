@@ -26,7 +26,7 @@ much like gamma-ray instruments do, and their reduced spectra follow the common
 
 - **OGIP spectral reader** (`gammapy_mwl.io.StandardOGIPDatasetReader`): reads a source PHA
   file and its associated background, ARF and RMF (found from the `BACKFILE`, `ANCRFILE` and
-  `RESPFILE` header keywords, or given explicitly), as well as combined RSP files, and returns a
+  `RESPFILE` header keywords, or given explicitly), and returns a
   `SpectrumDatasetOnOff`. Tested on:
   - Swift-XRT and Swift-UVOT
   - XMM-Newton EPIC (MOS1, MOS2, pn)
@@ -52,7 +52,7 @@ for more details on the models.
 ## Installation
 
 gammapy-mwl requires Python ≥ 3.12 and Gammapy ≥ 2.1. If you don't have Gammapy yet, follow the
-[Gammapy installation instructions](https://docs.gammapy.org/2.1/getting-started/index.html#recommended-setup).
+[Gammapy installation instructions](https://docs.gammapy.org/2.2/getting-started/index.html#recommended-setup).
 
 Install the released version from PyPI:
 
@@ -142,21 +142,17 @@ gammapy-mwl has already been used in published multi-wavelength studies, for exa
 If you use gammapy-mwl in a publication, let us know (open an issue or pull request) and we
 will add it to this list.
 
+A collection of notebooks examples are available for the OP313 project:
+- [gammapy_mwl_workflow](https://github.com/mireianievas/gammapy_mwl_workflow): a
+  multi-wavelength workflow from optical to GeV with Gammapy.
+
 ## Citing
 
-If you use gammapy-mwl, please cite the Gammapy paper
+If you use gammapy-mwl, please cite the Gammapy paper (TODO: update to new gammapy paper)
 ([Donath et al. 2023, A&A 678, A157](https://doi.org/10.1051/0004-6361/202346488)) and the
 Gammapy version you used, following the recommendations on the
 [Gammapy acknowledging page](https://gammapy.org/acknowledging.html). Please also mention
-gammapy-mwl and cite the papers for the physical models you use (e.g. Wilms et al. 2000 for
-TBabs).
-
-## Related projects
-
-- [gammapy_mwl_workflow](https://github.com/mireianievas/gammapy_mwl_workflow): a
-  multi-wavelength workflow from optical to GeV with Gammapy.
-- [gammapy-ogip-spectra](https://github.com/mireianievas/gammapy-ogip-spectra): earlier work on
-  OGIP X-ray spectra in Gammapy (fork of gammapyXray), from which this package evolved.
+gammapy-mwl.
 
 ## Contributing
 

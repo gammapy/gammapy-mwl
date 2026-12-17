@@ -206,6 +206,21 @@ class StandardOGIPDatasetReader:
         return gti
 
     @staticmethod
+    def _header_to_meta_table(meta):
+        """Convert PHA header metadata into a one-row `~astropy.table.Table`.
+
+        Gammapy expects ``meta_table`` to be a Table (e.g. for writing the dataset
+        or running estimators). Only scalar header values are kept, which drops
+        multi-line COMMENT and HISTORY cards.
+        """
+        row = {
+            key: value
+            for key, value in meta.items()
+            if isinstance(value, (str, bool, int, float, np.number, np.bool_))
+        }
+        return Table(rows=[row])
+
+    @staticmethod
     def extract_spectrum(pha_table):
         """Extract spectrum data from a PHA table.
 
@@ -346,7 +361,7 @@ class StandardOGIPDatasetReader:
             exposure=exposure,
             mask_safe=mask_safe,
             gti=gti,
-            meta_table=pha_table.meta,
+            meta_table=self._header_to_meta_table(pha_table.meta),
         )
 
         if "livetime" not in dataset.exposure.meta:

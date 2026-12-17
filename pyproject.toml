@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 name = "gammapy_mwl"
 description = "Package complementary to gammapy to support more instruments and in particular X-rays telescopes."
 requires-python = ">=3.12"
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 license = { file = "licenses/LICENSE.rst" }
 dependencies = [
     "gammapy>=2.1",

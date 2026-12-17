@@ -5,11 +5,12 @@ beyond gamma rays, so that data from other wavebands can be analysed in the same
 and fitting framework. It currently focuses on **X-rays**: X-ray telescopes record event lists
 much like gamma-ray instruments do, and their reduced spectra follow the common
 [OGIP standard](https://heasarc.gsfc.nasa.gov/docs/heasarc/ofwg/docs/spectra/ogip_92_007/node5.html)
-(PHA, ARF, RMF), so they map naturally onto Gammapy datasets.
+(PHA, ARF, RMF), so they map naturally onto Gammapy 1D datasets or if building a 3D (X,Y,Energy) 
+counts cube from the events list to a 3D Gammapy datasets. 3D X-ray analysis is still experimental for now.
 
 ## Why gammapy-mwl?
 
-- **One tool for all datasets.** X-ray spectra are read into standard Gammapy
+- **One tool for all datasets.** X-ray 1D spectra are read into standard Gammapy
   `SpectrumDatasetOnOff` objects and can sit in the same `Datasets` container as Fermi-LAT,
   H.E.S.S., MAGIC, VERITAS, LST or CTAO data.
 - **Forward folding from keV to TeV.** A single physical model (e.g. synchrotron + inverse
@@ -33,7 +34,7 @@ much like gamma-ray instruments do, and their reduced spectra follow the common
   - Chandra ACIS
   - NuSTAR
   - eROSITA
-- **Absorption and extinction models, no XSPEC required**
+- **Absorption and extinction models, no Sherpa required**
   - `gammapy_mwl.models.hydrogen.get_tbabs_template_model`: photoelectric absorption by the
     Galactic ISM (TBabs, [Wilms et al. 2000](https://doi.org/10.1086/317016)), with a free or
     frozen `nh` parameter.
@@ -42,7 +43,7 @@ much like gamma-ray instruments do, and their reduced spectra follow the common
 
   Both are pre-computed tables wrapped as Gammapy `TemplateNDSpectralModel`s. They multiply any
   Gammapy spectral model, e.g. `PowerLawSpectralModel(...) * get_tbabs_template_model(nh=...)`.
-- **Sherpa / XSPEC bridge (optional)** (`gammapy_mwl.models.SherpaSpectralModel`): wraps any
+- **Sherpa bridge (optional)** (`gammapy_mwl.models.SherpaSpectralModel`): wraps any
   [Sherpa](https://sherpa.readthedocs.io) model, including XSPEC models, as a Gammapy spectral
   model. You can then fit with the full XSPEC model library inside Gammapy.
 
@@ -68,7 +69,7 @@ cd gammapy-mwl
 pip install -e .
 ```
 
-### Optional: Sherpa and XSPEC models
+### Optional: Sherpa and XSPEC spectral models
 
 The OGIP reader and the tabulated absorption models need only Gammapy. To use
 `SherpaSpectralModel`, install Sherpa separately (not available on Windows), for example with
@@ -78,7 +79,7 @@ conda:
 conda install -c https://cxc.cfa.harvard.edu/conda/sherpa -c conda-forge sherpa
 ```
 
-XSPEC models (`sherpa.astro.xspec`) also require a Sherpa build with XSPEC support, for
+XSPEC spectral models (`sherpa.astro.xspec`) also require a Sherpa build with XSPEC support, for
 example the one in [CIAO](https://cxc.cfa.harvard.edu/ciao/), or the
 [`xspec-models-cxc`](https://github.com/cxcsds/xspec-models-cxc) package with a local
 HEASoft/XSPEC installation.
